@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>WS Echo Test</title></head>
+<body>
+<h3>WebSocket Echo</h3>
+<input id="msg" placeholder="type something">
+<button id="send">Send</button>
+<pre id="log"></pre>
+<script>
+  const log = (t) => document.getElementById('log').textContent += t + '\n';
+  const ws = new WebSocket(`ws://${location.host}/ws/echo`);
+  ws.onopen = () => log('opened');
+  ws.onmessage = (e) => log(e.data);
+  document.getElementById('send').onclick = () => {
+    ws.send(document.getElementById('msg').value || 'ping');
+  };
+</script>
+</body>
+</html>
